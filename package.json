@@ -1,0 +1,46 @@
+{
+  "name": "jargonaut",
+  "version": "0.2.0",
+  "description": "Governed multi-agent worktree orchestrator (Claude Code, Codex, Gemini ACP), SHA-256 worktree rescue capsules, and lockfile-verified node_modules cleanup.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "jargonaut": "./dist/jargonaut.mjs"
+  },
+  "files": [
+    "dist/",
+    "docs/",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "keywords": [
+    "jargonaut",
+    "ai-agents",
+    "git-worktree",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "volition",
+    "node-modules-cleanup",
+    "codebase-intelligence"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ship-gate/jargonaut-cli.git"
+  },
+  "homepage": "https://github.com/Ship-gate/jargonaut-cli#readme",
+  "bugs": {
+    "url": "https://github.com/Ship-gate/jargonaut-cli/issues"
+  }
+}
