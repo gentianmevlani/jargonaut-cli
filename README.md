@@ -1,16 +1,8 @@
 # Jargonaut CLI (`jargonaut`)
 
-```text
-   ╒════╗ ╒══════╗ ╒═══════╗ ╒═══════╗ ╒═══════╗ ╒═══╗  ╒══╗ ╒══════╗ ╒══╗   ╒══╗ ╒════════╗
-   └─┐  ║ │ ╓──┐ ║ │ ╓───┐ ║ │ ╓─────╜ │ ╓───┐ ║ │   ╚╗ │  ║ │ ╓──┐ ║ │  ║   │  ║ └──┐  ╓──╜
-     │  ║ │ ╚══╛ ║ │ ╚═══╛ ║ │ ║  ╒══╗ │ ║   │ ║ │ ╔╗ ╚╗│  ║ │ ╚══╛ ║ │  ║   │  ║    │  ║   
-╒═╗  │  ║ │ ╓──┐ ║ │ ╓──┐ ╓╜ │ ║  └─┐║ │ ║   │ ║ │ ║└┐ ╚╣  ║ │ ╓──┐ ║ │  ║   │  ║    │  ║   
-│ ╚══╛  ║ │ ║  │ ║ │ ║  │ ╚╗ │ ╚════╛║ │ ╚═══╛ ║ │ ║ └┐    ║ │ ║  │ ║ │  ╚═══╛  ║    │  ║   
-└───────╜ └─╜  └─╜ └─╜  └──╜ └───────╜ └───────╜ └─╜  └────╜ └─╜  └─╜ └─────────╜    └──╜   
-```
+**Claude Code and Codex worktrees quietly fill your disk.** `jargonaut` finds every worktree, saves any uncommitted work, and reclaims `node_modules` only where a lockfile can rebuild it.
 
-**Governed multi-agent Git worktree orchestration, SHA-256 uncommitted-work rescue capsules, and lockfile-verified `node_modules` cleanup.**
-
+[![npm](https://img.shields.io/npm/v/jargonaut.svg)](https://www.npmjs.com/package/jargonaut) [![downloads](https://img.shields.io/npm/dw/jargonaut.svg)](https://www.npmjs.com/package/jargonaut)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](./package.json)
 
@@ -18,9 +10,11 @@
 npx jargonaut scan .
 ```
 
+![jargonaut scan lists every Claude Code worktree with its node_modules size; clean previews which ones are safe to reclaim and skips the one with uncommitted work.](docs/assets/scan-clean.gif)
+
 Running Claude Code, Codex, and Gemini CLI across parallel Git worktrees creates two operational problems:
 1. **Unverified merges**: Agent worktrees drift from your baseline checks or conflict with uncommitted edits in your primary checkout.
-2. **Worktree sprawl**: Abandoned `.claude/worktrees` and Codex folders silently consume 50–200 GB of duplicate `node_modules`—or trap uncommitted work you hesitate to delete.
+2. **Worktree sprawl**: Abandoned `.claude/worktrees` and Codex folders each carry their own `node_modules`. On one active repo we measured 15 worktrees holding 16.2 GB. Some of them also hold uncommitted work you hesitate to delete.
 
 `jargonaut` handles both from a single zero-dependency Node.js CLI.
 
