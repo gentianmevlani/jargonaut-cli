@@ -6,7 +6,7 @@ Binary: `jargonaut`.
 
 | Command | Description |
 |---|---|
-| `jargonaut scan [dir] [--target <ref>] [--json]` | Discovers Git worktrees under `[dir]`, counts staged/unstaged/untracked changes, checks ancestry against `--target`, measures inactivity days, and calculates `node_modules` size |
+| `jargonaut scan [dir] [--target <ref>] [--json]` | Discovers Git worktrees under `[dir]`, counts staged/unstaged/untracked changes, checks ancestry against `--target`, measures inactivity days, and calculates `node_modules` size. Ends with a totals line; `--json` adds `totalNodeModulesBytes`, `linkedNodeModulesBytes` and `dirtyCount` |
 | `jargonaut rescue <worktree> --out <dir> [--include-secrets] [--json]` | Exports a `jargonaut.rescue/v1` JSON checkpoint containing `head`, binary `stagedPatchBase64`, binary `unstagedPatchBase64`, and base64 `untracked[]` files (up to 256 files / 12 MiB) |
 | `jargonaut restore <capsule.json> --into <worktree> [--force] [--json]` | Verifies the capsule SHA-256 digest and base `HEAD` (override with `--force`), applies staged + unstaged binary patches, and writes untracked files without overwriting existing files |
 | `jargonaut clean [dir] [--min-age-days 7] [--verify-offline] [--yes] [--json]` | Previews (or removes with `--yes`) `node_modules` from clean, inactive linked Git worktrees that have an intact lockfile |
