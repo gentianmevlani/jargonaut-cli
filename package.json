@@ -1,6 +1,6 @@
 {
   "name": "jargonaut",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Governed multi-agent worktree orchestrator (Claude Code, Codex, Gemini ACP), SHA-256 worktree rescue capsules, and lockfile-verified node_modules cleanup.",
   "license": "Apache-2.0",
   "type": "module",
@@ -15,7 +15,8 @@
     "docs/",
     "README.md",
     "SECURITY.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"

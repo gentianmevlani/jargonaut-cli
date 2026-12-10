@@ -24,7 +24,7 @@ test('jargonaut --version, --help, import, context, scan, rescue, restore, and c
   const hubDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jargonaut-hub-'));
   const env = { ...GIT_ENV, JARGONAUT_DIR: hubDir };
 
-  assert.equal(execFileSync(process.execPath, [CLI, '--version'], { env, encoding: 'utf8' }).trim(), '0.2.0');
+  assert.equal(execFileSync(process.execPath, [CLI, '--version'], { env, encoding: 'utf8' }).trim(), '0.3.0');
   const help = execFileSync(process.execPath, [CLI, '--help'], { env, encoding: 'utf8' });
   assert.match(help, /jargonaut scan/);
   assert.match(help, /jargonaut rescue/);
